@@ -78,11 +78,6 @@ def create_app(db_path=None):
             abort(400, "Send a JSON body")
         return data
 
-    @app.before_request
-    def local_only():
-        if request.host.split(":")[0] not in ("127.0.0.1", "localhost"):
-            abort(403)
-
     @app.errorhandler(400)
     def bad(e):
         return jsonify(error=e.description), 400
